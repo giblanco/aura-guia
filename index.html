@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clau.Tech × Aura · Guia</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--rosa:#6e5320;--rosa-profundo:#173033;--rosa-claro:#e2c58a;--dourado:#c9a05a;--marrom:#1e3d40;--grafite:#1e3d40;--creme:#f5ede5;--branco-quente:#fdfaf7;--terracota:#9a4a22;--areia:#d4a87a;--baunilha:#e8c9a4;--cinza-rosado:#5c4642;--verde:#2a4f52;--linha:rgba(30,61,64,.14)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{font-family:'DM Sans',sans-serif;background:var(--branco-quente);color:var(--marrom);line-height:1.6;-webkit-font-smoothing:antialiased;font-size:16px}
+a{color:var(--rosa-profundo)}
+.logo{font-weight:800;letter-spacing:-.02em;font-size:28px;color:#fff}.logo .dot{color:var(--rosa-claro)}
+.hero{background:radial-gradient(ellipse 70% 55% at 75% 15%,rgba(201,160,90,.30),transparent 60%),radial-gradient(ellipse 60% 50% at 10% 90%,rgba(196,105,58,.25),transparent 60%),var(--grafite);color:#fff;text-align:center;padding:56px 16px 90px;position:relative}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:48px;background:var(--branco-quente);border-radius:50% 50% 0 0/100% 100% 0 0}
+.pill{display:inline-block;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 14px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin:18px 0}
+.hero h1{font-family:'DM Sans',sans-serif;font-weight:700;letter-spacing:-.02em;font-size:clamp(34px,5vw,52px);line-height:1.15}
+.hero h1 em{color:var(--rosa-claro);font-style:normal}
+.hero p.sub{max-width:620px;margin:16px auto 0;color:rgba(255,255,255,.85)}
+.hero .datas{margin-top:14px;font-size:14px;color:var(--baunilha)}
+.hero .btns{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:760px;margin-left:auto;margin-right:auto}
+.hero .btns a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:9px 18px;font-weight:700;font-size:14px}
+.hero .btns a.main{background:var(--dourado);border-color:var(--dourado);color:#241c1a}
+nav.top{position:sticky;top:0;z-index:20;background:rgba(253,250,247,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+nav.top .in{max-width:900px;margin:0 auto;padding:8px 16px;display:flex;gap:4px;overflow-x:auto;white-space:nowrap}
+nav.top a{text-decoration:none;color:var(--rosa-profundo);font-weight:700;font-size:14px;padding:7px 12px;border-radius:999px}
+nav.top a.on{background:rgba(169,128,58,.14)}
+main{max-width:900px;margin:0 auto;padding:0 16px 60px}
+section{padding:56px 0 8px}
+h2{font-family:'DM Sans',sans-serif;font-weight:700;letter-spacing:-.02em;font-size:32px;color:var(--marrom);line-height:1.2}
+.lead{color:var(--cinza-rosado);margin-top:6px;max-width:680px}
+h3{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--rosa);margin:34px 0 12px;font-weight:800}
+h4{font-size:18px;margin-bottom:6px}
+table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--linha);border-radius:14px;overflow:hidden;background:#fff;font-size:15px}
+th{background:var(--creme);text-align:left;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--cinza-rosado);padding:12px 14px}
+td{padding:12px 14px;border-top:1px solid var(--linha);vertical-align:top}
+.tablewrap{overflow-x:auto}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.tag.tela{background:var(--creme);color:var(--cinza-rosado)}.tag.mao{background:var(--rosa);color:#fff}
+.note{background:#fff;border-left:4px solid var(--rosa);border-radius:0 12px 12px 0;padding:14px 18px;margin-top:18px;font-size:15px}
+.note strong{color:var(--rosa-profundo)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:18px}
+.card .k{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--rosa)}
+.card ul{padding-left:18px;margin-top:8px}.card li{margin:4px 0}
+.dados .card.pode{border-top:4px solid var(--verde)}.dados .card.cuidado{border-top:4px solid var(--areia)}.dados .card.nao{border-top:4px solid var(--rosa-profundo)}
+.steps{counter-reset:s;list-style:none;margin-top:10px}
+.steps li{counter-increment:s;position:relative;padding:10px 0 10px 44px;border-bottom:1px solid var(--linha)}
+.steps li:before{content:counter(s);position:absolute;left:0;top:9px;width:30px;height:30px;border-radius:50%;background:var(--creme);color:var(--rosa-profundo);font-weight:800;display:flex;align-items:center;justify-content:center}
+.steps ul{list-style:disc}.steps li li{counter-increment:none;padding:3px 0;border:0}.steps li li:before{content:none}
+.anat{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.anat div{background:#fff;border:1px solid var(--linha);border-radius:12px;padding:12px}
+.anat b{display:block;color:var(--rosa-profundo)}
+.anat span{font-size:14px;color:var(--cinza-rosado)}
+
+
+
+.out{white-space:pre-wrap;background:var(--grafite);color:#f5ede5;border-radius:12px;padding:16px;font-size:14.5px;margin-top:14px;min-height:60px}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+button,.btn{font:inherit;font-weight:800;font-size:14px;border-radius:999px;padding:8px 16px;border:1px solid var(--rosa);background:#fff;color:var(--rosa-profundo);cursor:pointer;text-decoration:none;display:inline-block}
+button.pri,.btn.pri{background:var(--rosa);color:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.chips button{border-color:var(--linha);font-weight:700}.chips button.on{background:var(--rosa-profundo);color:#fff;border-color:var(--rosa-profundo)}
+input.busca{width:100%;border:1px solid var(--linha);border-radius:999px;padding:10px 16px;font:inherit;background:#fff}
+details.pc{background:#fff;border:1px solid var(--linha);border-radius:14px;margin-top:10px}
+details.pc summary{list-style:none;cursor:pointer;padding:14px 18px;display:flex;gap:12px;align-items:baseline}
+details.pc summary::-webkit-details-marker{display:none}
+details.pc summary .id{font-weight:800;color:var(--rosa);min-width:42px;font-size:14px}
+details.pc summary .t{font-weight:800;flex:1}
+details.pc summary .f{font-size:12px;color:var(--cinza-rosado);white-space:nowrap}
+details.pc .body{padding:0 18px 18px}
+.campo{margin-top:10px;font-size:15px}.campo b{color:var(--rosa-profundo)}
+pre.prompt{white-space:pre-wrap;font-family:inherit;background:var(--creme);border-radius:10px;padding:14px;margin-top:10px;font-size:15px}
+details.faq{border-bottom:1px solid var(--linha);padding:14px 0}
+details.faq summary{cursor:pointer;font-weight:800}
+details.faq p{margin-top:8px}
+.grupo{background:#fff;border:1px solid var(--linha);border-radius:16px;padding:20px;margin-top:14px}
+.grupo .anc{color:var(--cinza-rosado);font-size:14px}
+.grupo table{margin-top:10px}
+.lock{background:var(--creme);border-radius:14px;padding:18px;margin-top:14px;color:var(--cinza-rosado)}
+footer{background:var(--grafite);color:rgba(255,255,255,.8);text-align:center;padding:36px 16px;font-size:14px}
+footer .logo{font-size:22px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--grafite);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;opacity:0;transition:.2s;pointer-events:none;z-index:50}
+.toast.on{opacity:1}
+@media(max-width:600px){h2{font-size:28px}details.pc summary{flex-wrap:wrap}details.pc summary .f{width:100%;padding-left:54px}}
+.check{list-style:none;margin-top:10px}
+.check li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--linha)}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--rosa);flex:none}
+.check label{cursor:pointer}.check li.feito label{color:var(--cinza-rosado);text-decoration:line-through}
+.form-duvidas{background:#fff;border:1px solid var(--linha);border-radius:16px;padding:18px;margin-top:16px;display:grid;gap:12px}
+.form-duvidas label{font-weight:700;font-size:14px;display:grid;gap:6px}
+.form-duvidas input,.form-duvidas textarea{font:inherit;font-weight:400;border:1px solid var(--linha);border-radius:10px;padding:10px 12px;width:100%;background:var(--branco-quente)}
+.form-duvidas textarea{min-height:110px;resize:vertical}
+.form-duvidas button{justify-self:start;background:var(--rosa);color:#fff;border:0;border-radius:999px;padding:10px 22px;font:inherit;font-weight:700;cursor:pointer}
+.ger{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:16px;align-items:start}
+@media(max-width:760px){.ger{grid-template-columns:1fr}}
+.ger-campo{margin-bottom:14px}
+.ger-campo label{display:flex;align-items:baseline;gap:8px;font-weight:700;font-size:15px;margin-bottom:6px}
+.ger-num{color:var(--rosa);font-weight:700}
+.ger-opc{font-weight:400;font-size:13px;color:var(--cinza-rosado)}
+.ger .campo{width:100%;border:1px solid #e3d3cb;border-radius:10px;padding:11px 14px;font:inherit;font-size:15px;background:#fff;color:var(--marrom);resize:vertical}
+.ger .campo:focus{outline:none;border-color:var(--rosa);box-shadow:0 0 0 3px rgba(169,128,58,.14)}
+.ger-out{position:sticky;top:76px;background:var(--grafite);border-radius:18px;padding:22px}
+.ger-out .out{background:none;padding:0;margin:0;min-height:0;font-size:15px;line-height:1.6;color:#f5ede5}
+.ger-out .vazio b{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#6b5450}
+.ger-out .vazio i{color:#8a7470;font-style:normal}
+.ger-out .btnrow button,.ger-out .btnrow .btn{background:#fff;color:var(--marrom);border:0;border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;font-size:14px;text-decoration:none;cursor:pointer}
+.ger-out .btnrow #gclear{background:none;color:#b8a09a;border:1px solid #2a4f52}
+.ger-leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-size:13px;color:#cdb8b0}
+.ger-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.art h4{margin-top:6px}.artd{font-size:14px;color:var(--cinza-rosado)}
+.artp{white-space:pre-wrap;font:inherit;font-size:13.5px;background:var(--creme);border-radius:10px;padding:12px;margin-top:10px;max-height:180px;overflow:auto}
+pre.mat{max-height:260px;overflow:auto;font-size:14px}
+.disseca{background:var(--rosa-profundo);border-radius:18px;padding:8px 22px 18px;margin-top:14px;box-shadow:0 10px 30px rgba(23,48,51,.18)}
+.dr{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.09)}
+.dp{display:flex;align-items:center;gap:12px}
+.dn{flex:none;width:32px;height:32px;border-radius:50%;background:var(--c);color:var(--rosa-profundo);font-weight:800;display:grid;place-items:center;font-size:15px}
+.dp b{display:block;color:#fff;font-size:15px}
+.dp small{display:block;color:rgba(255,255,255,.55);font-size:12.5px;line-height:1.3}
+.dt{color:var(--c);font-size:16px;line-height:1.45;border-left:3px solid var(--c);padding-left:14px}
+.dfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:16px;color:rgba(255,255,255,.7);font-size:14px}
+.disseca .pri{background:var(--dourado);color:var(--rosa-profundo);border-color:var(--dourado)}
+@media(max-width:640px){.dr{grid-template-columns:1fr;gap:8px}}
+
+.layout main{width:100%;min-width:0}
+.menu-titulo{display:none}
+.escolha{display:block;font-weight:800;margin:18px 0 6px}
+select#escolha{width:100%;font:inherit;font-weight:700;color:var(--marrom);border:1px solid var(--rosa);border-radius:12px;min-height:50px;padding:10px 14px;background:#fff;cursor:pointer}
+.achados{font-size:14px;color:var(--cinza-rosado);margin-top:8px}
+@media(min-width:1080px){
+html{scroll-padding-top:0}
+.layout{display:grid;grid-template-columns:220px minmax(0,900px);gap:32px;justify-content:center;padding:0 24px}
+nav.top{align-self:start;top:24px;margin-top:56px;background:none;backdrop-filter:none;border:0}
+nav.top .in{flex-direction:column;padding:0;gap:2px;overflow:visible;white-space:normal}
+.menu-titulo{display:block;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--rosa);padding:0 14px 10px}
+nav.top a{border-radius:10px;padding:10px 14px}
+nav.top a:hover{background:rgba(169,128,58,.08)}
+nav.top a.on{background:var(--rosa-profundo);color:#fff}
+.ger{grid-template-columns:1fr}
+.ger-out{position:static}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="logo">Clau<span class="dot">.</span>Tech</div>
+  <div class="pill">Workshop in-company · Aura</div>
+  <h1>Mãos à obra,<br><em>time Aura</em></h1>
+  <p class="sub">Deixem este guia aberto ao lado do Claude no sábado e voltem aqui quando quiserem repetir no dia a dia. Tudo que está [entre colchetes] é pra trocar pelo caso de vocês.</p>
+  <p class="datas">Sábado, 05/12 · Grand Cru Higienópolis</p>
+</header>
+<div class="layout">
+<nav class="top" aria-label="Seções do guia"><div class="in"><p class="menu-titulo">Neste guia</p>
+  <a href="#claude">Todas no Claude</a><a href="#prompts">Prompts</a><a href="#exercicios">Exercícios</a><a href="#design">Design</a><a href="#biblioteca">Biblioteca</a><a href="#skills">Skills</a><a href="#faq">Perguntas frequentes</a>
+</div></nav>
+<main>
+
+<section id="claude">
+<h2>Todas no Claude</h2>
+<p class="lead">Primeiro passo do dia: todo mundo entra na conta da Aura e confere três coisas.</p>
+<div class="note"><strong>Antes de tudo:</strong> abram o Claude em <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> e entrem com o e-mail da Aura.</div>
+<h3>O que conferir nas configurações</h3>
+<ol class="steps">
+<li><b>Perfil e preferências:</b> como você quer que o Claude responda. O texto pronto pra colar está na Biblioteca, prompt C1.</li>
+<li><b>Memória:</b> o que ele lembra entre conversas, e como apagar. Pra trazer a do ChatGPT, veja o C4 na Biblioteca.</li>
+<li><b>Privacidade:</b> conta da empresa, sem treino com os seus dados.</li>
+</ol>
+</section>
+
+<section id="prompts">
+<h2>Prompts</h2>
+<p class="lead">Prompt é briefing. Peçam pra IA como quem passa um job pra uma freelancer nova, que não conhece o cliente.</p>
+<h3>Gerador de prompts</h3>
+<div class="ger" id="ger">
+<div class="ger-form">
+<div class="ger-campo"><label><span class="ger-num">1</span> Papel <span class="ger-opc">opcional</span></label><input class="campo" data-g="Papel" data-c="#d9b777" placeholder="Você é produtora executiva de uma produtora de moda…"></div>
+<div class="ger-campo"><label><span class="ger-num">2</span> Contexto <span class="ger-opc">opcional</span></label><textarea class="campo" data-g="Contexto" data-c="#e08a5c" rows="2" placeholder="O cliente é [marca], a campanha é…, as diárias são…"></textarea></div>
+<div class="ger-campo"><label><span class="ger-num">3</span> Tarefa</label><textarea class="campo" data-g="Tarefa" data-c="#8fc1c4" rows="2" placeholder="Confira as somas desta planilha…"></textarea></div>
+<div class="ger-campo"><label><span class="ger-num">4</span> Formato <span class="ger-opc">opcional</span></label><input class="campo" data-g="Formato" data-c="#e0a59c" placeholder="Tabela com item, valor antes, valor certo e motivo"></div>
+<div class="ger-campo"><label><span class="ger-num">5</span> Tom <span class="ger-opc">opcional</span></label><input class="campo" data-g="Tom" data-c="#e3bd93" placeholder="Cordial e direto, pronto pra mandar pro cliente"></div>
+<div class="ger-campo"><label><span class="ger-num">6</span> Exemplo <span class="ger-opc">opcional: sem exemplo, o Claude pergunta</span></label><textarea class="campo" data-g="Exemplo" data-c="#f0d8bb" rows="2" placeholder="Cole aqui algo que o cliente já aprovou"></textarea></div>
+</div>
+<div class="ger-out">
+<div class="out" id="gerout"></div>
+<div class="btnrow"><button class="pri" id="gcopy">Copiar</button><a class="btn" id="gopen" target="_blank" rel="noopener" href="https://claude.ai/new">Abrir no Claude ↗</a><button id="gclear">Limpar</button></div>
+<div class="ger-leg"><span><i style="background:#d9b777"></i>1 papel</span><span><i style="background:#e08a5c"></i>2 contexto</span><span><i style="background:#8fc1c4"></i>3 tarefa</span><span><i style="background:#e0a59c"></i>4 formato</span><span><i style="background:#e3bd93"></i>5 tom</span><span><i style="background:#f0d8bb"></i>6 exemplo</span></div>
+</div>
+</div>
+</section>
+
+<section id="exercicios">
+<h2>Mão na massa: ajudem a Lia</h2>
+<p class="lead">A Lia é produtora executiva, tem 34 anos e uma semana cheia. Três missões, na ordem: cada uma de vocês constrói as três e vai vendo como o Claude responde a cada tipo de pedido.</p>
+<ol class="steps">
+<li><b>Baixem o arquivo</b> da missão.</li>
+<li><b>Copiem o prompt,</b> colem no Claude e anexem o arquivo.</li>
+<li><b>Confiram</b> com o "pra conferir": o Claude achou tudo? Inventou alguma coisa?</li>
+</ol>
+<p>A Lia, as marcas, as pessoas e os números são inventados.</p>
+<div id="applista"></div>
+<div class="note"><strong>Deu certo?</strong> Peçam um ajuste: "Troque a fonte", "Ponha o cronograma em linha do tempo", "Ponha o resumo em destaque". Uma mudança por vez.</div>
+
+</section>
+
+<section id="design">
+<h2>A identidade da Aura, cadastrada uma vez</h2>
+<p class="lead">Quem cuida da marca configura uma vez. Depois, todo projeto do time sai na identidade.</p>
+<ol class="steps">
+<li><b>Abram o Design:</b> <a href="https://claude.ai/design" target="_blank" rel="noopener">claude.ai/design</a>, na organização da Aura.</li>
+<li><b>Subam a marca:</b> logo, paleta, fontes ou um deck da casa. Uma fonte já basta.</li>
+<li><b>Testem e publiquem:</b> peçam uma peça de teste e liguem "Published".</li>
+</ol>
+</section>
+
+<section id="biblioteca">
+<h2>Biblioteca de prompts</h2>
+<p class="lead">Cada prompt saiu de uma dor que vocês contaram no formulário e na nossa conversa. Troquem o que está [entre colchetes] e usem com o material real.</p>
+<input class="busca" id="busca" type="search" aria-label="Buscar um prompt" placeholder="Buscar: call sheet, orçamento, NF, WhatsApp, e-mail...">
+<label class="escolha" for="escolha">Escolha um prompt</label>
+<select id="escolha"></select>
+<p class="achados" id="achados" aria-live="polite"></p>
+<div id="lista"></div>
+</section>
+
+<section id="skills">
+<h2>Skills</h2>
+<p class="lead">Projeto guarda o contexto. Skill guarda a receita: o jeito de fazer da Aura, sem colar o prompt toda vez.</p>
+<h3>Como instalar</h3>
+<ol class="steps">
+<li>Copiem a skill e troquem o que está [entre colchetes] pelo jeito da Aura.</li>
+<li>Abram uma conversa nova e peçam: "Transforme isto numa skill." e colem o texto.</li>
+<li>Revisem o nome, quando usar e as regras, e salvem.</li>
+<li>Testem numa conversa nova com um caso real.</li>
+</ol>
+<h3>4 skills prontas pra adaptar</h3>
+<div id="skillsbox"></div>
+</section>
+
+<section id="faq">
+<h2>Perguntas frequentes</h2>
+<p class="lead">Ficou alguma? Pergunte ao vivo pra Ana ou pra Gi.</p>
+<details class="faq"><summary>Posso usar outras IAs, como ChatGPT ou Gemini?</summary><p>Pra pesquisa, estudo e ideia solta, pode. Dado de cliente fica no Claude, na conta da Aura.</p></details>
+<details class="faq"><summary>O uso do Claude tem limite?</summary><p>Cada conversa e cada automação gastam uso do plano da Aura. Comecem pelo que economiza mais horas.</p></details>
+<details class="faq"><summary>Qual a diferença entre Projeto e Skill?</summary><p>Projeto guarda o contexto (quem é o cliente, os arquivos). Skill guarda a receita (o jeito de fazer). O briefing do cliente vai no Projeto. O modelo de call sheet vira skill.</p></details>
+<details class="faq"><summary>A IA inventa. Como eu evito?</summary><p>Deem o material de base, peçam pra ela escrever [A CONFIRMAR] no que faltar e perguntem de onde vem cada número. Confiram pelo menos um dado fora do Claude.</p></details>
+<details class="faq"><summary>Posso usar imagem ou voz de alguém com IA?</summary><p>Só com autorização por escrito da pessoa.</p></details>
+<details class="faq"><summary>Dá pra conectar o Claude no Google?</summary><p>Drive, Planilhas e Gmail têm conector. Quem libera é o administrador da conta da Aura. Depois, cada pessoa conecta a sua em Configurações › Conectores.</p></details>
+<details class="faq"><summary>E o WhatsApp?</summary><p>Não tem conector. Exportem a conversa (no WhatsApp: conversa › mais › exportar) ou tirem print e colem no Claude.</p></details>
+</section>
+</main>
+</div>
+<footer><div class="logo">Clau<span class="dot">.</span>Tech</div><p style="margin-top:8px">Guia do time da Aura · Dezembro 2026 · Pensar melhor, juntos.</p></footer>
+<div class="toast" id="toast">Copiado</div>
+<script>
+const $=s=>document.querySelector(s);
+function toast(t){const e=$('#toast');e.textContent=t||'Copiado';e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1400)}
+function copy(t){navigator.clipboard.writeText(t).then(()=>toast()).catch(()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();toast()})}
+function claudeUrl(t){return 'https://claude.ai/new?q='+encodeURIComponent(t)}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+const EX=[
+{n:1,t:"Planilha de orçamento",d:"O Claude acha a soma errada e a fórmula quebrada.",
+p:`Você é coordenadora financeira de uma produtora de moda.
+Confira esta planilha de orçamento linha a linha: refaça cada conta (quantidade × valor unitário), aponte as células com erro ou fórmula quebrada e recalcule subtotal, taxa de produção e total.
+Formato: uma tabela só com as linhas que mudaram (item, valor na planilha, valor certo, motivo) e, no fim, o total correto.
+Não mexa no que estiver certo.
+
+Planilha:
+[cole aqui]`,
+m:`Item;Qtd;Valor unitário;Total
+Fotógrafo (diária);2;4.500;9.000
+Assistente de foto (diária);2;900;1.800
+Maquiagem e cabelo (diária);2;1.200;2.600
+Casa Jardim Europa (diária);1;6.000;6.000
+Estúdio Barra Funda (diária);1;3.500;3.500
+Catering (refeições);40;65;2.600
+Transporte de equipe (diária);2;1.100;#REF!
+Seguro de equipamento;1;800;800
+Subtotal;;;24.800
+Taxa de produção (15%);;;3.720
+Total;;;28.520`,
+g:[`Maquiagem e cabelo: 2 × 1.200 = 2.400, não 2.600.`,`Transporte de equipe: a fórmula quebrou (#REF!). O certo é 2 × 1.100 = 2.200.`,`Subtotal correto: 28.300.`,`Taxa de produção (15%): 4.245.`,`Total correto: 32.545.`,`Na planilha real: subam o arquivo .xlsx ou conectem o Drive, em vez de colar.`]},
+{n:2,t:"E-mail de finalização",d:"Prints de WhatsApp viram o e-mail de fechamento.",
+p:`Você é produtora executiva de uma produtora de moda.
+Abaixo está a conversa de WhatsApp com a cliente sobre o job da campanha de alto verão.
+Escreva o e-mail de finalização pra cliente, confirmando tudo que foi combinado: datas, locais, mudanças, prazos de aprovação e entrega, pagamento e o que entrou no escopo.
+No fim, liste o que ainda está pendente de confirmação.
+Tom cordial e direto. Não invente nada que não esteja na conversa: o que faltar, escreva [A CONFIRMAR].
+
+Conversa:
+[cole aqui]`,
+m:`[10/01 09:12] Carla (Maison Alba): Oi! Fechamos com a casa do Jardim Europa pro dia 14, ok?
+[10/01 09:20] Produção: Fechado. Dia 15 segue no estúdio da Barra Funda.
+[10/01 11:03] Carla (Maison Alba): O diretor pediu pra trocar a modelo do look 3, vai ser a segunda opção do casting.
+[10/01 11:05] Produção: Ok, a gente confirma com a agência até amanhã.
+[10/01 15:40] Carla (Maison Alba): Aprovação das fotos tratadas até 22/01 e entrega final dia 29/01.
+[10/01 15:42] Produção: Perfeito. A 2ª parcela segue 30 dias após a entrega?
+[10/01 16:10] Carla (Maison Alba): Segue sim. E inclui 10 imagens extras pro e-commerce, sem custo, combinado com o Rafael.
+[10/01 16:12] Produção: Anotado, vou incluir no escopo.`,
+g:[`Tem que aparecer: casa no Jardim Europa em 14/01 e estúdio na Barra Funda em 15/01.`,`Troca da modelo do look 3 pela segunda opção do casting.`,`Aprovação das fotos tratadas até 22/01 e entrega final em 29/01.`,`2ª parcela 30 dias após a entrega.`,`10 imagens extras pro e-commerce, sem custo.`,`Pendente: a confirmação da agência sobre a modelo.`,`Confiram: o e-mail não pode trazer horário, endereço ou valor que não estão na conversa.`]},
+{n:3,t:"E-mails de fornecedor",d:"Viram uma tabela pronta pra colar no orçamento.",
+p:`Você é produtora de uma produtora de moda.
+Abaixo estão os e-mails de 3 fornecedores do job.
+Monte uma tabela pronta pra colar no orçamento com: fornecedor, item, quantidade, valor unitário, total, condição de pagamento, prazo ou validade e observações. Calcule os totais.
+No fim, separe: o que não está incluído no preço e o que precisa de resposta nossa, com prazo.
+
+E-mails:
+[cole aqui]`,
+m:`E-mail 1 · De: Beto, Casa Verde Locações
+Oi! Segue a proposta pra casa do Jardim Europa no dia 14/01: R$ 6.000 a diária, das 7h às 19h. Hora extra R$ 600 por hora. Precisamos de 50% na reserva e o resto no dia. Proposta válida até 20/12.
+
+E-mail 2 · De: Sabor de Set Catering
+Cardápio de set pra 20 pessoas nos dias 14 e 15/01: café da manhã, almoço e lanche da tarde, R$ 65 por pessoa por dia. Não inclui água em galão (R$ 120 por dia). Pagamento 30 dias após o evento.
+
+E-mail 3 · De: Luz & Cia Equipamentos
+Kit de luz completo (2 HMI, 4 painéis de LED, tripés e bandeiras): R$ 2.800 por dia. Pras 2 diárias, 10% de desconto no total. Retirada na véspera às 18h, devolução no dia seguinte à última diária até 10h. Seguro obrigatório, já incluso.`,
+g:[`Casa Verde: 1 diária × 6.000 = 6.000. 50% (3.000) na reserva, resto no dia. Hora extra 600/h. Validade 20/12.`,`Catering: 20 pessoas × 2 dias × 65 = 2.600. Água não inclusa: 2 × 120 = 240.`,`Luz & Cia: 2 × 2.800 = 5.600, com 10% de desconto = 5.040. Seguro incluso. Retirada 13/01 às 18h.`,`Precisa de resposta nossa: reservar a casa e pagar o sinal até 20/12; decidir se contrata a água.`,`Bônus: o kit de luz não está na planilha do exercício 2. O Claude percebe se vocês perguntarem.`]},
+{n:4,t:"Datas espalhadas",d:"Três grupos viram um cronograma, com os conflitos.",
+p:`Você é produtora executiva de uma produtora de moda.
+Abaixo estão mensagens de 3 grupos de WhatsApp do mesmo job.
+Monte um cronograma único, em ordem de data e hora, com: data, horário, o quê, onde, quem confirmou e de qual grupo veio.
+Depois, liste os conflitos e as informações que não batem. Pra cada um, sugira a pergunta a fazer e pra quem.
+
+Mensagens:
+[cole aqui]`,
+m:`Grupo "Maison Alba × Produção" (cliente)
+[05/01] Carla (Maison Alba): A reunião de pré-produção pode ser dia 09/01 às 15h?
+[06/01] Carla (Maison Alba): A prova de roupa com as modelos fica dia 12/01, de manhã.
+[07/01] Carla (Maison Alba): O diretor só consegue chegar no set dia 14 às 10h.
+
+Grupo "Equipe"
+[05/01] Produção: Fotógrafo confirmou 14 e 15/01, chamada às 7h nos dois dias.
+[06/01] Casting: A agência só libera as modelos pra prova dia 12/01 à tarde.
+[07/01] Produção: Retirada do kit de luz dia 13/01 às 18h.
+
+Grupo "Fornecedores"
+[06/01] Casa Verde: Casa liberada dia 14 das 7h às 19h.
+[06/01] Estúdio: Estúdio da Barra Funda reservado dia 15, das 8h às 20h.
+[07/01] Catering: Café da manhã servido a partir das 6h30 nos dois dias.`,
+g:[`Conflito 1: a cliente marcou a prova de roupa em 12/01 de manhã, mas a agência só libera as modelos à tarde.`,`Conflito 2: chamada do fotógrafo às 7h no dia 15, mas o estúdio só abre às 8h.`,`Conflito 3: catering às 6h30 no dia 14, mas a casa só abre às 7h.`,`Atenção, não é conflito: o diretor chega às 10h no dia 14. Vale avisar a equipe.`,`Sem conflito: pré-produção 09/01 às 15h; retirada da luz 13/01 às 18h.`]},
+{n:5,t:"Call sheet",d:"O cronograma vira call sheet, no modelo da casa.",
+p:`Com o cronograma que você montou acima, monte a call sheet da diária de 14/01.
+Formato: cabeçalho (job, data, local, endereço, previsão do tempo) e uma tabela com horário, pessoa ou função, o quê e onde. Inclua refeições e observações.
+Marque [A CONFIRMAR] em tudo que não está nas mensagens. Não invente endereço, telefone nem nome.
+Se a Aura tem um modelo de call sheet, siga este modelo: [cole o modelo da casa, ou apague esta linha]`,
+m:`Use o cronograma que saiu do exercício 4, na mesma conversa.`,
+g:[`Casa liberada 7h às 19h; chamada do fotógrafo 7h; diretor chega 10h.`,`Café da manhã: a call sheet deve apontar que 6h30 é antes da casa abrir.`,`Endereço, previsão do tempo, telefones e nomes da equipe: [A CONFIRMAR].`,`Se apareceu endereço ou telefone, o Claude inventou. Apaguem e peçam de novo.`,`Depois, colem o modelo real da Aura e peçam: "Transforme isso numa skill de call sheet."`]},
+{n:6,t:"Projeto da Aura",d:"Contexto e identidade guardados uma vez.",
+p:`Crie um Projeto chamado "Maison Alba · Alto Verão" e cole nas instruções o modelo da seção "Fez uma vez, usa sempre", trocando os [colchetes].
+Depois, dentro do Projeto, peça:
+Com o que você sabe deste job, me diga o que ainda está [A CONFIRMAR] e monte a lista de pendências por pessoa responsável.`,
+m:`Suba no Projeto os resultados dos exercícios 1 a 5 (ou cole o texto deles numa conversa dentro do Projeto).`,
+g:[`O Projeto guarda o contexto: nas próximas conversas, ninguém precisa explicar o job de novo.`,`A lista de pendências precisa trazer os 3 conflitos do exercício 4, a confirmação da modelo do exercício 1 e o sinal da casa até 20/12.`,`No trabalho real: um Projeto por cliente, com briefing, orçamento e contrato.`]}
+];
+function exCard(e){return `<details class="pc" id="ex-${e.n}"><summary><span class="id">${e.n}</span><span class="t">${esc(e.t)}</span><span class="f">10 min</span></summary><div class="body"><div class="campo">${esc(e.d)}</div><h3 style="margin-top:18px">Prompt</h3><pre class="prompt">${esc(e.p)}</pre><div class="btnrow"><button class="pri" data-exp="${e.n}">Copiar prompt</button><a class="btn" target="_blank" rel="noopener" href="https://claude.ai/new">Abrir o Claude ↗</a></div><h3 style="margin-top:18px">Material de exemplo</h3><pre class="prompt mat">${esc(e.m)}</pre><div class="btnrow"><button data-exm="${e.n}">Copiar material</button></div><details class="faq" style="margin-top:12px"><summary>Gabarito</summary><ul style="margin:8px 0 0 18px">${e.g.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul></details></div></details>`}
+
+const ETAPAS=["Antes do set","Set","Orçamento","Financeiro","Fechamento e gestão"];
+const PROJ={p:`Crie um Projeto com o nome do job que a dupla vai usar e cole nas instruções o modelo C2 da Biblioteca (Instruções do Projeto de um cliente), trocando os [colchetes].
+Suba no Projeto o que vocês tiverem do job: briefing, orçamento, e-mails, prints.
+Depois, dentro do Projeto, peça:
+Com o que você sabe deste job, me diga o que ainda está [A CONFIRMAR].`};
+const DES=[
+{id:"1A",e:0,t:"Cronograma único",d:"Mensagens de 3 grupos de WhatsApp viram um cronograma só, com os conflitos apontados.",
+p:`Você é produtora executiva de uma produtora de moda.
+Abaixo estão mensagens de 3 grupos de WhatsApp do mesmo job.
+Monte um cronograma único, em ordem de data e hora, com: data, horário, o quê, onde, quem confirmou e de qual grupo veio.
+Depois, liste os conflitos e as informações que não batem. Pra cada um, sugira a pergunta a fazer e pra quem.
+
+Mensagens:
+[cole aqui]`,
+g:[`Toda data diz de qual grupo veio e quem confirmou.`,`Os conflitos aparecem listados, cada um com a pergunta a fazer e pra quem.`,`Confiram duas datas direto no WhatsApp.`,`Pra virar rotina: com o Drive conectado, peçam pra ele atualizar a planilha de cronograma da casa.`]},
+{id:"1B",e:0,t:"Pedido de orçamento pros fornecedores",d:"Um pedido padrão que já diz tudo o que a resposta precisa trazer, e uma tabela pra controlar quem respondeu.",
+p:`Você é produtora de uma produtora de moda.
+Com os dados do job abaixo, escreva um e-mail de pedido de orçamento pra cada fornecedor da lista.
+Cada e-mail precisa trazer: o que precisamos, datas, horários, local e o que a resposta deve ter (valor unitário, o que está incluso, condição de pagamento e validade da proposta).
+Depois, monte uma tabela de controle com: fornecedor, o que pedimos, data de envio e prazo pra resposta.
+Não invente nome, e-mail nem telefone de fornecedor: o que faltar, escreva [A CONFIRMAR].
+
+Dados do job:
+[cole aqui]`,
+g:[`Um e-mail por fornecedor, cada um só com o que vale pra ele.`,`Todos pedem valor unitário, o que está incluso, pagamento e validade.`,`Nome e contato que não estavam no material: [A CONFIRMAR]. Se apareceu, o Claude inventou.`,`Pra virar rotina: salvem como skill "pedido de orçamento".`]},
+{id:"2A",e:1,t:"Call sheet da diária",d:"O cronograma confirmado vira call sheet, no modelo da casa.",
+p:`Você é produtora executiva de uma produtora de moda.
+Com o cronograma confirmado abaixo, monte a call sheet da diária.
+Formato: cabeçalho (job, data, local, endereço, previsão do tempo) e uma tabela com horário, pessoa ou função, o quê e onde. Inclua refeições e observações.
+Marque [A CONFIRMAR] em tudo que não está no cronograma. Não invente endereço, telefone nem nome.
+Se a Aura tem um modelo de call sheet, siga este modelo: [cole o modelo da casa, ou apague esta linha]
+
+Cronograma:
+[cole aqui]`,
+g:[`Os horários batem com o cronograma, sem horário novo.`,`Endereço, previsão do tempo e telefones que não estavam no material: [A CONFIRMAR].`,`Pra virar rotina: colem o modelo de call sheet da casa e peçam "Transforme isso numa skill de call sheet".`]},
+{id:"2B",e:1,t:"Status e avisos pros grupos",d:"As mudanças da semana viram um aviso certo pra cada grupo, e o status do job.",
+p:`Você é produtora executiva de uma produtora de moda.
+Abaixo estão as atualizações do job desta semana.
+Escreva 3 avisos prontos pra WhatsApp: um pro grupo da cliente, um pro grupo da equipe e um pro grupo de fornecedores. Cada grupo recebe só o que é dele.
+Depois, escreva uma linha de status do job: no prazo, em risco ou atrasado, e o motivo.
+
+Atualizações:
+[cole aqui]`,
+g:[`Cada grupo recebe só o que é dele: cliente não vê catering, fornecedor não vê casting.`,`O status do job vem com o motivo.`,`Confiram se nenhuma mudança ficou de fora.`]},
+{id:"3A",e:2,t:"Orçamento a partir dos e-mails",d:"E-mails de fornecedor viram linhas prontas pro orçamento, com a soma conferida.",
+p:`Você é produtora de uma produtora de moda.
+Abaixo estão os e-mails de 3 fornecedores do job.
+Monte uma tabela pronta pra colar no orçamento com: fornecedor, item, quantidade, valor unitário, total, condição de pagamento, prazo ou validade e observações. Calcule os totais.
+No fim, separe: o que não está incluído no preço e o que precisa de resposta nossa, com prazo.
+
+E-mails:
+[cole aqui]`,
+g:[`Os totais estão recalculados, linha por linha.`,`O que não está incluso no preço aparece separado.`,`O que precisa de resposta de vocês vem com prazo.`,`Pra virar rotina: com o Gmail conectado, peçam pra ele buscar os e-mails do job sozinho.`]},
+{id:"3B",e:2,t:"Revisão da planilha: somas e fórmulas",d:"O Claude acha a soma errada e a fórmula quebrada.",
+p:`Você é coordenadora financeira de uma produtora de moda.
+Confira esta planilha de orçamento linha a linha: refaça cada conta (quantidade × valor unitário), aponte as células com erro ou fórmula quebrada e recalcule subtotal, taxa de produção e total.
+Formato: uma tabela só com as linhas que mudaram (item, valor na planilha, valor certo, motivo) e, no fim, o total correto.
+Não mexa no que estiver certo.
+
+Planilha:
+[cole aqui]`,
+g:[`Toda linha foi recalculada: quantidade vezes valor.`,`Células com valor digitado no lugar de fórmula aparecem apontadas.`,`Confiram um total na mão antes de mandar.`,`Na planilha real: subam o arquivo ou conectem o Drive, em vez de colar.`]},
+{id:"4A",e:3,t:"Cadastro e NF sem redigitar",d:"O cartão CNPJ e o orçamento aprovado viram o cadastro do cliente e o descritivo da nota.",
+p:`Você é coordenadora administrativa de uma produtora de moda.
+Abaixo estão o cartão CNPJ do cliente e o resumo do orçamento aprovado.
+Monte:
+1. O cadastro do cliente: razão social, nome fantasia, CNPJ, endereço, CEP, e-mail do financeiro e inscrição municipal.
+2. O descritivo da nota fiscal da 1ª parcela, no modelo abaixo.
+Copie os dados exatamente como estão. Não complete nada de cabeça: o que faltar, escreva [A CONFIRMAR].
+
+Modelo do descritivo: Serviços de produção executiva da campanha [nome], referente à [parcela] de [total de parcelas], conforme proposta nº [número]. Valor: R$ [valor].
+
+Material:
+[cole aqui]`,
+g:[`CNPJ, razão social e endereço iguais ao documento, letra por letra.`,`O que faltar, como inscrição municipal ou número da proposta: [A CONFIRMAR].`,`Confiram o valor da parcela na mão.`,`Pra virar rotina: salvem o modelo de descritivo da casa como skill.`]},
+{id:"4B",e:3,t:"Visão do financeiro sem mexer na planilha da produção",d:"O financeiro ganha a visão que precisa, com custo por categoria, e a planilha da produção fica intacta.",
+p:`Você é coordenadora financeira de uma produtora de moda.
+Monte a visão do financeiro deste job numa tabela separada. Não altere a planilha da produção.
+Classifique cada lançamento abaixo numa destas categorias: Equipe, Locação, Equipamento, Alimentação, Transporte, Seguro. Se a Aura usa outras, troque por elas: [cole as categorias da casa, ou apague esta linha]
+Monte uma tabela com: lançamento, valor, categoria e se estava no orçamento.
+No fim: total por categoria, total geral e a diferença pro orçado, explicando de onde ela vem.
+
+Lançamentos e orçado:
+[cole aqui]`,
+g:[`A planilha da produção não foi alterada.`,`O total por categoria bate com a soma dos lançamentos.`,`A diferença pro orçado vem explicada, item por item.`,`Com o Drive conectado: peçam a visão numa aba nova da mesma planilha.`]},
+{id:"5A",e:4,t:"E-mail de finalização",d:"Prints de WhatsApp viram o e-mail de fechamento.",
+p:`Você é produtora executiva de uma produtora de moda.
+Abaixo está a conversa de WhatsApp com a cliente sobre o job da campanha de alto verão.
+Escreva o e-mail de finalização pra cliente, confirmando tudo que foi combinado: datas, locais, mudanças, prazos de aprovação e entrega, pagamento e o que entrou no escopo.
+No fim, liste o que ainda está pendente de confirmação.
+Tom cordial e direto. Não invente nada que não esteja na conversa: o que faltar, escreva [A CONFIRMAR].
+
+Conversa:
+[cole aqui]`,
+g:[`Tudo o que foi combinado aparece: datas, locais, mudanças, prazos, pagamento e escopo.`,`Nada que não esteja na conversa: horário, endereço e valor novos são invenção.`,`As pendências aparecem no fim.`]},
+{id:"5B",e:4,t:"Reunião de segunda vira painel",d:"A pauta da reunião de gestão vira um painel por pessoa, com o que está atrasado.",
+p:`Você é a gestora de uma produtora de moda.
+Abaixo está a pauta da reunião de gestão de segunda.
+Monte um painel por pessoa: o que cada uma entrega nesta semana, o prazo, de qual job e o que está atrasado ou travado (e por quê).
+No fim, as 3 prioridades da semana pro time inteiro.
+Formato: uma tabela por pessoa.
+
+Pauta:
+[cole aqui]`,
+g:[`Uma tabela por pessoa, com prazo e job.`,`O que está atrasado vem com o motivo.`,`Três prioridades da semana pro time inteiro.`,`Pra virar rotina: uma tarefa agendada toda segunda às 9h que lê a pauta e monta o painel.`]}
+];
+function desCard(x){return `<details class="pc" id="d-${x.id}"><summary><span class="id">${x.id}</span><span class="t">${esc(x.t)}</span><span class="f">${esc(ETAPAS[x.e])}</span></summary><div class="body"><div class="campo">${esc(x.d)}</div><h3 style="margin-top:18px">Prompt de partida</h3><pre class="prompt">${esc(x.p)}</pre><div class="btnrow"><button class="pri" data-dp="${x.id}">Copiar prompt</button><a class="btn" target="_blank" rel="noopener" href="https://claude.ai/new">Abrir o Claude ↗</a></div><details class="faq" style="margin-top:12px"><summary>Pra conferir</summary><ul style="margin:8px 0 0 18px">${x.g.map(y=>'<li>'+esc(y)+'</li>').join('')}</ul></details></div></details>`}
+function desLista(){return ETAPAS.map((n,i)=>'<h3>Etapa '+(i+1)+' · '+esc(n)+'</h3>'+DES.filter(x=>x.e===i).map(desCard).join('')).join('')}
+
+const APPS=[
+{n:1,t:"A proposta da Lia",d:"Segunda, 10h: o briefing da Maison Alba chegou por e-mail, e a proposta tem que sair até sexta.",
+f:["materiais/briefing-maison-alba.pdf","Baixar o e-mail do briefing (PDF)"],
+p:`Crie uma proposta comercial em uma página, a partir do e-mail de briefing da cliente.
+
+A página deve ter:
+- Capa com o nome da cliente e do job
+- O que entendemos do pedido, em 3 linhas
+- Escopo e entregas
+- Cronograma, com as datas do briefing
+- Investimento: escreva "R$ X"
+- Próximos passos
+
+Use só o que está no briefing. O que não estiver, escreva [A CONFIRMAR].
+
+Visual: preto e off-white, tipografia de revista de moda, elegante e simples.
+
+Briefing:
+[anexe o PDF do e-mail]`,
+g:[`Investimento como R$ X.`,`Datas: "meados de janeiro" e "fim de janeiro". Se apareceu dia exato, o Claude inventou.`,`Quantidade de fotos extras pro e-commerce: [A CONFIRMAR].`,`As 40 fotos tratadas e os 6 looks iguais ao briefing.`]},
+{n:2,t:"O orçamento da Lia",d:"A V3 da planilha de orçamento vai pra cliente amanhã. Antes, alguém precisa conferir as contas.",
+f:["materiais/orcamento-maison-alba-v3.xlsx","Baixar a planilha de orçamento (XLSX)"],
+p:`Crie um app que confere a planilha de orçamento anexa, linha a linha.
+
+O app deve:
+- Mostrar cada item com quantidade, valor unitário, o total que está na planilha e o total recalculado
+- Marcar as linhas com erro e dizer o motivo: conta errada, valor digitado no lugar de fórmula ou fórmula quebrada
+- Recalcular subtotal, taxa de produção (15%) e total
+- Mostrar no topo o total da planilha, o total certo e a diferença
+
+Visual: preto e off-white, tipografia de revista de moda, elegante e simples.
+
+Planilha:
+[anexe a planilha]`,
+g:[`Maquiagem e cabelo: a planilha diz 2.600. O certo é 2 × 1.200 = 2.400.`,`Transporte de equipe: a fórmula quebrou (#REF!). O certo é 2 × 1.100 = 2.200.`,`Subtotal: estava digitado 24.800. O certo é 28.300.`,`Total: a planilha diz 28.520. O certo é 32.545, uma diferença de 4.025.`]},
+{n:3,t:"A semana da Lia",d:"Oito jobs na mesma semana. A Lia quer ver tudo num lugar só, sem esperar a reunião de segunda.",
+f:["materiais/jobs-da-semana.xlsx","Baixar a planilha de jobs (XLSX)"],
+p:`Crie um app de painel da semana de uma produtora de moda, com a planilha de jobs anexa.
+
+O app deve:
+- Mostrar os jobs em cards organizados por fase: pré-produção, diária, pós-produção e financeiro
+- Em cada card: cliente, job, responsável, próximo passo e prazo
+- Permitir marcar cada job como "em dia" ou "atrasado"
+- Mostrar um resumo no topo: quantos jobs em cada fase e quantos atrasados
+- Ter um filtro por responsável
+
+Visual: preto e off-white, tipografia de revista de moda, elegante e simples.
+
+Jobs da semana:
+[anexe a planilha]`,
+g:[`Resumo: 3 jobs em pré-produção, 1 em diária, 2 em pós-produção e 2 no financeiro.`,`Filtrando pela Lia, aparecem 2 jobs: Maison Alba e Ateliê Bordô Gris.`,`Este painel é pra ver como funciona: a lista vem de uma planilha parada. À tarde, dá pra fazer o de verdade com as coisas de vocês.`]}
+];
+function appCard(x){return `<details class="pc" id="app-${x.n}"><summary><span class="id">${x.n}</span><span class="t">${esc(x.t)}</span><span class="f">app</span></summary><div class="body"><div class="campo">${esc(x.d)}</div><h3 style="margin-top:18px">Prompt</h3><pre class="prompt">${esc(x.p)}</pre><div class="btnrow"><button class="pri" data-ap="${x.n}">Copiar prompt</button><a class="btn" target="_blank" rel="noopener" href="https://claude.ai/new">Abrir o Claude ↗</a><a class="btn" href="${x.f[0]}" download>${esc(x.f[1])} ↓</a></div><details class="faq" style="margin-top:12px"><summary>Pra conferir</summary><ul style="margin:8px 0 0 18px">${x.g.map(y=>'<li>'+esc(y)+'</li>').join('')}</ul></details></div></details>`}
+
+const FRENTES=['Todas','Configurar','Briefing e proposta','Datas e set','Orçamento','Financeiro','Pós e entrega','Gestão'];
+const CARDS=[
+{id:"C1",titulo:"Seu perfil: o que escrever nas preferências",frente:"Configurar",extra:[],
+prompt:`Sou [seu nome], [seu cargo] na Aura, produtora executiva de moda.
+No dia a dia eu cuido de [o que você faz, em 1 linha: orçamentos, set, financeiro, pós].
+Como quero que você responda:
+- Em português, direto, em tópicos curtos.
+- Valores em reais e datas no formato dd/mm.
+- Nada inventado: quando faltar um dado, escreva [A CONFIRMAR].
+- Antes de qualquer texto pra cliente ou fornecedor, me mostre o rascunho.
+- Se achar que estou errando, fale antes de fazer.`,
+campos:{"Quando usar":"uma vez só, no primeiro dia: Configurações › Perfil, no campo de preferências. Troque os [colchetes] e cole. Vale pra todas as suas conversas.","Como checar":"Abra uma conversa nova, peça um resumo qualquer e veja se veio em tópicos, com datas dd/mm e [A CONFIRMAR] onde faltou dado."}},
+{id:"C2",titulo:"Instruções do Projeto de um cliente",frente:"Configurar",extra:[],
+prompt:`Somos a Aura, produtora executiva de moda. [O que a Aura faz, em 2 linhas.]
+Este Projeto é do cliente [nome do cliente]. Job atual: [nome do job, datas e locais].
+Tom: [como a Aura fala com esse cliente].
+Regras:
+- Valores sempre em reais e datas no formato dd/mm.
+- Nada inventado: quando faltar um dado, escreva [A CONFIRMAR].
+- Antes de qualquer texto pro cliente, me mostre o rascunho.`,
+campos:{"Quando usar":"ao criar um Projeto por cliente: menu lateral › Projetos › Novo projeto. Nome: [Cliente], ou Aura · [área] pra área interna. Cole isto nas instruções.","Como checar":"Suba 2 ou 3 documentos já aprovados (briefing, orçamento, contrato, call sheet) e peça um resumo do job: tem que sair só com o que está nos arquivos."}},
+{id:"C3",titulo:"Tarefa agendada: resumo da reunião de segunda",frente:"Configurar",extra:["Gestão"],
+prompt:`Toda segunda às 9h, leia a pauta da reunião de segunda em [onde a pauta fica: documento no Drive, e-mail] e me mande um resumo com: o que cada pessoa tem pra entregar na semana, os prazos e o que está atrasado.`,
+campos:{"Quando usar":"quando um pedido se repete toda semana. É um pedido em texto, com dia e hora.","Como checar":"Rode uma vez na mão antes de agendar e confira os prazos com a pauta original."}},
+{id:"C4",titulo:"Traga sua memória do ChatGPT pro Claude",frente:"Configurar",extra:[],
+passos:["<b>Abra o importador:</b> entre em claude.com/import-memory. O Claude te dá um prompt pronto.","<b>Rode no ChatGPT:</b> cole o prompt no ChatGPT. Ele devolve tudo o que sabe de você, organizado.","<b>Cole no Claude:</b> copie a resposta inteira do ChatGPT e cole no importador do Claude.","<b>Revise:</b> em até 24h ele incorpora. Veja e apague o que quiser em Configurações › Memória."],
+link:"https://claude.com/import-memory",linkTxt:"Abrir o importador",
+prompt:"importar memória ChatGPT claude.com/import-memory",
+campos:{"Quando usar":"com calma, depois do workshop. Leva uns 5 minutos.","Dica":"quer trazer uma conversa específica? Salve em PDF ou TXT e suba no Projeto do cliente."}},
+{id:"B1",titulo:"Briefing a partir do áudio ou da conversa",frente:"Briefing e proposta",extra:[],
+prompt:`Você é produtora executiva de uma produtora de moda.
+Abaixo está o que a cliente mandou sobre o job [nome do job]: transcrição de áudio, mensagens ou anotações da reunião.
+Monte um briefing com: objetivo, entregas, número de looks, diárias, locais, prazos, orçamento disponível, referências e o que ficou em aberto.
+Formato: tópicos curtos, 1 página.
+Onde o material não responde, escreva [A CONFIRMAR] em vez de supor.
+Antes de começar, me faça as perguntas que faltam.
+
+Material:
+[cole ou anexe aqui]`,
+campos:{"Quando usar":"o job chegou por áudio ou WhatsApp e precisa virar briefing antes de orçar.","Como checar":"Todo item do briefing tem que estar no material. O que não estava vira [A CONFIRMAR].","Vira skill":"quando o formato estiver bom, peçam: \"Transforme isso na skill Briefing da Aura\"."}},
+{id:"B2",titulo:"Proposta a partir do briefing",frente:"Briefing e proposta",extra:[],
+prompt:`Crie uma proposta comercial em uma página, a partir do briefing abaixo.
+A página deve ter: capa com cliente e job, o que entendemos do pedido em 3 linhas, escopo e entregas, cronograma, investimento ("R$ X" até eu preencher) e próximos passos.
+Use só o que está no briefing. O que não estiver, escreva [A CONFIRMAR].
+Use a identidade visual da Aura cadastrada no Design. Se ainda não houver, use preto e off-white.
+
+Briefing:
+[cole ou anexe aqui]`,
+campos:{"Quando usar":"o briefing chegou e a cliente quer a proposta até sexta.","Como checar":"Nenhum número, data ou entrega que não esteja no briefing.","Vira skill":"com a identidade da Aura publicada no Design, toda proposta sai no padrão da casa."}},
+{id:"B3",titulo:"O que perguntar pra cliente antes de orçar",frente:"Briefing e proposta",extra:["Orçamento"],
+prompt:`Você é produtora executiva de uma produtora de moda.
+Leia o briefing abaixo e liste o que falta pra eu conseguir orçar: número de looks, diárias, locais, equipe, direito de imagem, prazos de aprovação e entrega, formatos e quantidade de fotos.
+Escreva as perguntas prontas pra mandar pra cliente num WhatsApp só, em ordem de importância.
+
+Briefing:
+[cole ou anexe aqui]`,
+campos:{"Quando usar":"antes da V1 do orçamento, pra não refazer depois.","Como checar":"Cada pergunta precisa mudar o orçamento. Se não muda, pode sair."}},
+{id:"D1",titulo:"Cronograma único dos grupos de WhatsApp",frente:"Datas e set",extra:[],
+prompt:`Você é produtora executiva de uma produtora de moda.
+Abaixo estão mensagens de [número] grupos de WhatsApp do job [nome do job].
+Monte um cronograma único, em ordem de data e hora, com: data, horário, o quê, onde, quem confirmou e de qual grupo veio.
+Depois, liste os conflitos e as informações que não batem. Pra cada um, sugira a pergunta a fazer e pra quem.
+
+Mensagens:
+[cole as conversas ou anexe o export de cada grupo]`,
+campos:{"Quando usar":"as datas estão espalhadas em vários grupos e ninguém sabe qual vale.","Como checar":"Confiram duas datas direto no WhatsApp. Se dois grupos dizem coisas diferentes, o Claude tem que apontar, não escolher.","Vira tarefa agendada":"com o Drive conectado: \"Toda manhã, atualize a planilha de cronograma do job com o que mudou\"."}},
+{id:"D2",titulo:"Call sheet no modelo da casa",frente:"Datas e set",extra:[],
+prompt:`Com o cronograma abaixo, monte a call sheet da diária de [data].
+Siga este modelo da Aura: [cole a call sheet que vocês usam]
+Inclua refeições e observações. Marque [A CONFIRMAR] em tudo que não está no cronograma. Não invente endereço, telefone nem nome.
+
+Cronograma:
+[cole ou anexe aqui]`,
+campos:{"Quando usar":"véspera de diária, montando a call sheet à mão.","Como checar":"Horários iguais ao cronograma. Endereço e telefone que apareceram sem estar no material são invenção.","Vira skill":"é a skill 1 desta página."}},
+{id:"D3",titulo:"Ordem dos looks e dinâmica do set",frente:"Datas e set",extra:[],
+prompt:`Você é produtora de set de uma produtora de moda.
+Com a lista de looks e as restrições abaixo, monte a ordem de fotos da diária: horário de cada look, quem está nele, onde é a cena e o tempo de troca.
+Respeite todas as restrições. No fim, aponte os riscos do dia e o que fazer se atrasar.
+
+Looks e restrições (luz, horário de cada modelo, chegada do cliente, troca de roupa e de beleza):
+[cole aqui]`,
+campos:{"Quando usar":"montando a dinâmica do set antes da diária.","Como checar":"Somem os tempos: os looks e as trocas cabem no horário da locação?"}},
+{id:"D4",titulo:"Aviso de mudança pros grupos",frente:"Datas e set",extra:["Gestão"],
+prompt:`Você é produtora executiva de uma produtora de moda.
+Abaixo estão as mudanças do job [nome do job] desta semana.
+Escreva um aviso pronto pra WhatsApp pra cada grupo: cliente, equipe e fornecedores. Cada grupo recebe só o que é dele.
+Tom: [como a Aura fala com cada grupo].
+
+Mudanças:
+[cole aqui]`,
+campos:{"Quando usar":"mudou data, horário, local ou casting e a mesma informação precisa ir pra vários grupos.","Como checar":"Cliente não recebe catering e chamada da equipe. Fornecedor não recebe casting.","Vira skill":"é a skill 4 desta página."}},
+{id:"D5",titulo:"Ler um grupo do WhatsApp com o Claude no Chrome",frente:"Datas e set",extra:["Gestão"],
+prompt:`Leia o grupo [nome do grupo] no WhatsApp Web desde [data].
+Liste as datas, as decisões e o que está pendente, com quem falou cada coisa.
+Não envie nada.`,
+campos:{"Quando usar":"pra quem conectou o Claude no Chrome ao WhatsApp Web.","Como checar":"Confiram uma decisão abrindo o grupo. O Claude só lê: mensagem enviada, só com o seu ok."}},
+{id:"O1",titulo:"Pedido de orçamento pros fornecedores",frente:"Orçamento",extra:[],
+prompt:`Você é produtora de uma produtora de moda.
+Com os dados do job abaixo, escreva um e-mail de pedido de orçamento pra cada fornecedor da lista.
+Cada e-mail traz: o que precisamos, datas, horários, local e o que a resposta deve ter (valor unitário, o que está incluso, condição de pagamento e validade).
+Depois, monte uma tabela de controle: fornecedor, o que pedimos, data de envio e prazo pra resposta.
+
+Dados do job e fornecedores:
+[cole aqui]`,
+campos:{"Quando usar":"começo da pré-produção, cotando locação, equipe, transporte e equipamento.","Como checar":"Cada e-mail só com as datas que valem pra aquele fornecedor.","Vira skill":"\"Transforme isso na skill Pedido de orçamento da Aura\"."}},
+{id:"O2",titulo:"E-mails de fornecedor viram linhas do orçamento",frente:"Orçamento",extra:[],
+prompt:`Você é produtora de uma produtora de moda.
+Abaixo estão os e-mails de fornecedores do job [nome do job].
+Monte uma tabela pronta pra colar na planilha de orçamento: fornecedor, item, quantidade, valor unitário, total, condição de pagamento, validade e observações. Calcule os totais.
+No fim, separe o que não está incluso no preço e o que precisa de resposta nossa, com prazo.
+
+E-mails:
+[cole ou anexe aqui]`,
+campos:{"Quando usar":"chegaram as propostas e é hora de passar pra planilha.","Como checar":"Refaçam um total na mão. Desconto e item não incluso precisam aparecer.","Vira tarefa agendada":"com o Gmail conectado: \"Busque os e-mails de fornecedor do job [nome] e me traga a tabela\"."}},
+{id:"O3",titulo:"Revisar a planilha: somas e fórmulas",frente:"Orçamento",extra:["Financeiro"],
+prompt:`Você é coordenadora financeira de uma produtora de moda.
+Confira esta planilha de orçamento linha a linha: refaça cada conta, aponte células com erro, valor digitado no lugar de fórmula ou fórmula quebrada, e recalcule subtotal, taxa de produção e total.
+Formato: uma tabela só com as linhas que mudaram (item, valor na planilha, valor certo, motivo) e, no fim, o total correto.
+Não mexa no que estiver certo.
+
+Planilha:
+[anexe o arquivo]`,
+campos:{"Quando usar":"antes de mandar qualquer versão do orçamento pro cliente.","Como checar":"Confiram o total final na mão ou numa soma da própria planilha."}},
+{id:"O4",titulo:"O que mudou entre as versões do orçamento",frente:"Orçamento",extra:[],
+prompt:`Abaixo estão duas versões do orçamento do job [nome do job]: [V1] e [V2].
+Liste o que mudou: item, valor antes, valor depois e a diferença. No fim, a diferença no total e um resumo de 2 linhas pra mandar pra cliente.
+
+Versões:
+[anexe as duas planilhas]`,
+campos:{"Quando usar":"a cliente pediu ajuste e quer saber o que mudou da V1 pra V2."}},
+{id:"F1",titulo:"Cadastro do cliente a partir do cartão CNPJ",frente:"Financeiro",extra:[],
+prompt:`Você é coordenadora administrativa de uma produtora de moda.
+Com o cartão CNPJ abaixo, preencha o cadastro do cliente: razão social, nome fantasia, CNPJ, endereço, CEP, e-mail do financeiro e inscrição municipal.
+Copie os dados exatamente como estão. O que faltar, escreva [A CONFIRMAR].
+
+Cartão CNPJ:
+[anexe o PDF ou cole aqui]`,
+campos:{"Quando usar":"cliente novo, ou antes de emitir a primeira nota.","Como checar":"CNPJ e razão social letra por letra contra o cartão."}},
+{id:"F2",titulo:"Descritivo da NF no modelo da casa",frente:"Financeiro",extra:[],
+prompt:`Com o orçamento aprovado abaixo, escreva o descritivo da nota fiscal da [parcela] de [total de parcelas], neste modelo:
+[cole o modelo de descritivo da Aura]
+Valor da parcela: calcule a partir do orçamento e mostre a conta.
+O que faltar, como número da proposta, escreva [A CONFIRMAR].
+
+Orçamento aprovado:
+[cole ou anexe aqui]`,
+campos:{"Quando usar":"hora de emitir a nota de uma parcela.","Como checar":"Refaçam a conta da parcela. O descritivo segue o modelo palavra por palavra.","Vira skill":"é a skill 2 desta página."}},
+{id:"F3",titulo:"Visão do financeiro sem mexer na planilha da produção",frente:"Financeiro",extra:["Orçamento"],
+prompt:`Abaixo está a planilha de orçamento da produção do job [nome do job].
+Sem alterar a planilha da produção, monte a visão do financeiro numa tabela separada: [as colunas que o financeiro usa, por exemplo categoria, fornecedor, vencimento e status do pagamento].
+
+Planilha:
+[anexe o arquivo]`,
+campos:{"Quando usar":"no fechamento, pra o financeiro ter a visão dele e a produtora encontrar a planilha como deixou.","Como checar":"A aba da produção continua igual. Os totais das duas visões batem.","Vira tarefa agendada":"com o Drive conectado: \"Crie a aba Financeiro na planilha do job, sem mexer na aba da produção\"."}},
+{id:"F4",titulo:"Custos por categoria e orçado x realizado",frente:"Financeiro",extra:[],
+prompt:`Você é coordenadora financeira de uma produtora de moda.
+Classifique cada lançamento abaixo nas categorias da Aura: [cole as categorias].
+Monte uma tabela com lançamento, valor, categoria e se estava no orçamento.
+No fim: total por categoria, total geral e a diferença pro orçado, explicando de onde ela vem.
+
+Lançamentos e orçado:
+[anexe ou cole aqui]`,
+campos:{"Quando usar":"fechamento do job e relatório financeiro.","Como checar":"O total por categoria bate com a soma dos lançamentos."}},
+{id:"P1",titulo:"E-mail de finalização",frente:"Pós e entrega",extra:["Briefing e proposta"],
+prompt:`Você é produtora executiva de uma produtora de moda.
+Abaixo está tudo o que rodou com a cliente sobre o job [nome do job]: WhatsApp, anotações de reunião e de ligação.
+Escreva o e-mail de finalização, confirmando o que foi combinado: datas, locais, mudanças, prazos de aprovação e entrega, pagamento e escopo.
+No fim, liste o que está pendente de confirmação.
+Tom cordial e direto. Não invente nada que não esteja no material: o que faltar, escreva [A CONFIRMAR].
+
+Material:
+[cole ou anexe aqui]`,
+campos:{"Quando usar":"a parte do job que mais toma tempo: centralizar tudo num e-mail.","Como checar":"Horário, endereço ou valor que não estão no material são invenção.","Vira skill":"\"Transforme isso na skill E-mail de finalização da Aura\"."}},
+{id:"P2",titulo:"Status da pós pro cliente",frente:"Pós e entrega",extra:["Gestão"],
+prompt:`Com as informações abaixo sobre a pós-produção do job [nome do job], escreva um status curto pra cliente: o que já foi entregue, o que está em tratamento, o que depende de aprovação dela e as próximas datas.
+Tom cordial e direto, pronto pra WhatsApp.
+
+Informações:
+[cole aqui]`,
+campos:{"Quando usar":"a cliente perguntou \"como estão as fotos?\"."}},
+{id:"G1",titulo:"Pauta de segunda vira painel por pessoa",frente:"Gestão",extra:[],
+prompt:`Você é a gestora de uma produtora de moda.
+Abaixo está a pauta da reunião de gestão de segunda.
+Monte um painel por pessoa: o que cada uma entrega nesta semana, prazo, de qual job e o que está atrasado ou travado (e por quê).
+No fim, as 3 prioridades da semana pro time inteiro.
+
+Pauta:
+[anexe o documento ou cole aqui]`,
+campos:{"Quando usar":"depois da reunião de segunda, pra todas verem o todo durante a semana.","Como checar":"Ninguém some do painel. Cada atraso tem motivo.","Vira tarefa agendada":"\"Toda segunda às 16h, leia a pauta no Drive e monte o painel\"."}},
+{id:"G2",titulo:"Resumo da semana do job pra gestora",frente:"Gestão",extra:["Pós e entrega"],
+prompt:`Com o que está abaixo sobre o job [nome do job], escreva um resumo da semana em 5 linhas: o que avançou, o que travou, o que depende da cliente, risco de prazo ou de dinheiro e o próximo passo.
+
+Material:
+[cole aqui]`,
+campos:{"Quando usar":"sexta-feira, pra gestora ver todos os jobs sem abrir cada grupo."}}
+];
+const SKILLS=[
+{nome:"Call sheet da Aura",quando:"pedido de call sheet, ordem do dia ou chamada da equipe.",
+texto:`Nome: Call sheet da Aura
+Quando usar: sempre que eu pedir call sheet, ordem do dia ou chamada da equipe.
+Formato: siga este modelo da Aura: [cole a call sheet que vocês usam].
+Regras:
+- Horários só do cronograma que eu der.
+- Endereço, telefone, nome e previsão do tempo que não estiverem no material: [A CONFIRMAR].
+- Refeições e observações sempre no fim.
+- Antes de entregar, liste o que ficou [A CONFIRMAR].`},
+{nome:"Descritivo de NF da Aura",quando:"pedido de nota fiscal, descritivo ou faturamento de parcela.",
+texto:`Nome: Descritivo de NF da Aura
+Quando usar: sempre que eu pedir descritivo de nota, faturamento ou cobrança de parcela.
+Modelo: [cole o modelo de descritivo da Aura].
+Regras:
+- Copie CNPJ, razão social e valores exatamente como estão no material.
+- Mostre a conta do valor da parcela.
+- Número da proposta, inscrição municipal ou dado que faltar: [A CONFIRMAR].`},
+{nome:"Checagem antes de ir pro cliente",quando:"quando o pedido incluir \"vai pro cliente\" ou \"revisar antes de mandar\".",
+texto:`Nome: Checagem antes de ir pro cliente
+Quando usar: sempre que eu disser que algo vai pro cliente ou pedir revisão antes de mandar.
+Passos:
+1. Liste cada data, horário, local e valor com a origem: material que eu dei ou suposição.
+2. Marque com ⚠️ o que for suposição.
+3. Refaça as contas.
+4. Confira nomes, datas e valores contra o material que eu dei.`},
+{nome:"Aviso pros grupos",quando:"mudou alguma coisa no job e o aviso precisa ir pra mais de um grupo.",
+texto:`Nome: Aviso pros grupos
+Quando usar: sempre que eu disser que algo mudou no job e precisa avisar os grupos.
+Grupos: cliente, equipe e fornecedores.
+Regras:
+- Cada grupo recebe só o que é dele.
+- Tom com a cliente: [como a Aura fala com cliente]. Tom com a equipe: [como a Aura fala com a equipe].
+- Uma mensagem por grupo, pronta pra colar no WhatsApp.
+- No fim, diga o que ninguém confirmou ainda.`}
+];
+const ORDEM=['Quando usar','Como checar','Dica','Vira skill','Vira tarefa agendada'];
+let q='';
+function libCard(c){const campos=ORDEM.filter(k=>c.campos[k]).map(k=>`<div class="campo"><b>${k}:</b> ${esc(c.campos[k])}</div>`);const first=campos.shift()||'';
+ return `<details class="pc" id="p-${c.id}"><summary><span class="id">${c.id}</span><span class="t">${esc(c.titulo)}</span><span class="f">${esc(c.frente)}</span></summary><div class="body">${first}${c.passos?`<ol class="steps">${c.passos.map(p=>`<li>${p}</li>`).join('')}</ol><div class="btnrow"><a class="btn pri" target="_blank" rel="noopener" href="${c.link}">${esc(c.linkTxt)} ↗</a></div>`:`<pre class="prompt">${esc(c.prompt)}</pre><div class="btnrow"><button class="pri" data-copy="${c.id}">Copiar prompt</button><a class="btn" target="_blank" rel="noopener" href="${claudeUrl(c.prompt)}">Abrir no Claude ↗</a></div>`}${campos.join('')}</div></details>`}
+function libMostra(){const c=CARDS.find(x=>x.id===$('#escolha').value),l=$('#lista');l.innerHTML=c?libCard(c):'';if(c)l.firstElementChild.open=true}
+function libRender(){const sel=$('#escolha'),antes=sel.value,l=CARDS.filter(c=>!q||(c.id+' '+c.titulo+' '+(c.prompt||'')+' '+Object.values(c.campos).join(' ')).toLowerCase().includes(q));
+ sel.innerHTML='<option value="">'+(l.length?'Selecione na lista...':'Nada encontrado')+'</option>'+FRENTES.slice(1).map(f=>{const g=l.filter(c=>c.frente===f);return g.length?`<optgroup label="${esc(f)}">${g.map(c=>`<option value="${c.id}">${c.id} · ${esc(c.titulo)}</option>`).join('')}</optgroup>`:''}).join('');
+ sel.value=l.some(c=>c.id===antes)?antes:'';
+ $('#achados').textContent=!q?'':l.length?l.length+(l.length>1?' prompts encontrados. Abra a lista para escolher.':' prompt encontrado. Abra a lista para escolher.'):'Nada encontrado. Tente outra palavra.';
+ libMostra()}
+function libInit(){$('#escolha').onchange=libMostra;
+ $('#busca').oninput=e=>{q=e.target.value.trim().toLowerCase();libRender()};
+ libRender();
+ document.getElementById('skillsbox').innerHTML=SKILLS.map((s,i)=>`<details class="pc"><summary><span class="id">${i+1}</span><span class="t">${esc(s.nome)}</span></summary><div class="body"><div class="campo"><b>Quando o Claude usa:</b> ${esc(s.quando)}</div><pre class="prompt">${esc(s.texto)}</pre><div class="btnrow"><button class="pri" data-skill="${i}">Copiar</button></div></div></details>`).join('');
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){copy(CARDS.find(x=>x.id===b.dataset.copy).prompt)}const s=e.target.closest('[data-skill]');if(s){copy(SKILLS[+s.dataset.skill].texto)}});
+}
+
+$('#applista').innerHTML=APPS.map(appCard).join('');libInit();if($('#projdupla'))$('#projdupla').textContent=PROJ.p;
+function ger(){const els=[...document.querySelectorAll('#ger .campo')];const parts=els.filter(t=>t.value.trim());const txt=parts.map(t=>t.value.trim()).join('\n');const o=$('#gerout');if(!txt){o.innerHTML='<div class="vazio"><b>Prompt montado</b><i>Preencha os campos ao lado e o prompt aparece aqui, bloquinho por bloquinho.</i></div>'}else{o.innerHTML=parts.map(t=>'<span style="color:'+t.dataset.c+'">'+esc(t.value.trim())+'</span>').join('<br>')}$('#gopen').href=claudeUrl(txt);return txt}
+document.querySelectorAll('#ger .campo').forEach(t=>t.addEventListener('input',ger));ger();
+$('#gcopy').onclick=()=>copy(ger());$('#gclear').onclick=()=>{document.querySelectorAll('#ger .campo').forEach(t=>t.value='');ger()};
+document.addEventListener('click',e=>{const p=e.target.closest('[data-exp]');if(p)copy(EX[+p.dataset.exp-1].p);
+ const m=e.target.closest('[data-exm]');if(m)copy(EX[+m.dataset.exm-1].m);
+ const ap=e.target.closest('[data-ap]');if(ap)copy(APPS[+ap.dataset.ap-1].p);
+ const dp=e.target.closest('[data-dp]');if(dp)copy(DES.find(x=>x.id===dp.dataset.dp).p);
+ const dm=e.target.closest('[data-dm]');if(dm)copy(DES.find(x=>x.id===dm.dataset.dm).m);
+ const c=e.target.closest('[data-copyel]');if(c)copy(document.getElementById(c.dataset.copyel).textContent)});
+const libera=new Date('2026-12-05T00:00:00-03:00');
+if($('#tarde-lock')&&(new Date()>=libera||location.hash==='#tarde-preview')){$('#tarde-lock').hidden=true;$('#tarde-body').hidden=false}
+const secs=[...document.querySelectorAll('main section')];const links=[...document.querySelectorAll('nav.top a')];
+addEventListener('scroll',()=>{let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.3)cur=s.id});links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))},{passive:true});
+</script>
+</body>
+</html>
