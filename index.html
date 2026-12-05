@@ -235,7 +235,7 @@ nav.top a.on{background:var(--rosa-profundo);color:#fff}
 <li>Revisem o nome, quando usar e as regras, e salvem.</li>
 <li>Testem numa conversa nova com um caso real.</li>
 </ol>
-<h3>4 skills prontas pra adaptar</h3>
+<h3>9 skills prontas pra adaptar</h3>
 <div id="skillsbox"></div>
 </section>
 
@@ -558,7 +558,7 @@ Antes de começar, me faça as perguntas que faltam.
 
 Material:
 [cole ou anexe aqui]`,
-campos:{"Quando usar":"o job chegou por áudio ou WhatsApp e precisa virar briefing antes de orçar.","Como checar":"Todo item do briefing tem que estar no material. O que não estava vira [A CONFIRMAR].","Vira skill":"quando o formato estiver bom, peçam: \"Transforme isso na skill Briefing da Aura\"."}},
+campos:{"Quando usar":"o job chegou por áudio ou WhatsApp e precisa virar briefing antes de orçar.","Como checar":"Todo item do briefing tem que estar no material. O que não estava vira [A CONFIRMAR].","Vira skill":"é a skill 5 desta página."}},
 {id:"B2",titulo:"Proposta a partir do briefing",frente:"Briefing e proposta",extra:[],
 prompt:`Crie uma proposta comercial em uma página, a partir do briefing abaixo.
 A página deve ter: capa com cliente e job, o que entendemos do pedido em 3 linhas, escopo e entregas, cronograma, investimento ("R$ X" até eu preencher) e próximos passos.
@@ -623,7 +623,7 @@ Depois, monte uma tabela de controle: fornecedor, o que pedimos, data de envio e
 
 Dados do job e fornecedores:
 [cole aqui]`,
-campos:{"Quando usar":"começo da pré-produção, cotando locação, equipe, transporte e equipamento.","Como checar":"Cada e-mail só com as datas que valem pra aquele fornecedor.","Vira skill":"\"Transforme isso na skill Pedido de orçamento da Aura\"."}},
+campos:{"Quando usar":"começo da pré-produção, cotando locação, equipe, transporte e equipamento.","Como checar":"Cada e-mail só com as datas que valem pra aquele fornecedor.","Vira skill":"é a skill 6 desta página."}},
 {id:"O2",titulo:"E-mails de fornecedor viram linhas do orçamento",frente:"Orçamento",extra:[],
 prompt:`Você é produtora de uma produtora de moda.
 Abaixo estão os e-mails de fornecedores do job [nome do job].
@@ -632,7 +632,7 @@ No fim, separe o que não está incluso no preço e o que precisa de resposta no
 
 E-mails:
 [cole ou anexe aqui]`,
-campos:{"Quando usar":"chegaram as propostas e é hora de passar pra planilha.","Como checar":"Refaçam um total na mão. Desconto e item não incluso precisam aparecer.","Vira tarefa agendada":"com o Gmail conectado: \"Busque os e-mails de fornecedor do job [nome] e me traga a tabela\"."}},
+campos:{"Quando usar":"chegaram as propostas e é hora de passar pra planilha.","Como checar":"Refaçam um total na mão. Desconto e item não incluso precisam aparecer.","Vira skill":"é a skill 7 desta página.","Vira tarefa agendada":"com o Gmail conectado: \"Busque os e-mails de fornecedor do job [nome] e me traga a tabela\"."}},
 {id:"O3",titulo:"Revisar a planilha: somas e fórmulas",frente:"Orçamento",extra:["Financeiro"],
 prompt:`Você é coordenadora financeira de uma produtora de moda.
 Confira esta planilha de orçamento linha a linha: refaça cada conta, aponte células com erro, valor digitado no lugar de fórmula ou fórmula quebrada, e recalcule subtotal, taxa de produção e total.
@@ -656,7 +656,7 @@ Copie os dados exatamente como estão. O que faltar, escreva [A CONFIRMAR].
 
 Cartão CNPJ:
 [anexe o PDF ou cole aqui]`,
-campos:{"Quando usar":"cliente novo, ou antes de emitir a primeira nota.","Como checar":"CNPJ e razão social letra por letra contra o cartão."}},
+campos:{"Quando usar":"cliente novo, ou antes de emitir a primeira nota.","Como checar":"CNPJ e razão social letra por letra contra o cartão.","Vira skill":"é a skill 8 desta página."}},
 {id:"F2",titulo:"Descritivo da NF no modelo da casa",frente:"Financeiro",extra:[],
 prompt:`Com o orçamento aprovado abaixo, escreva o descritivo da nota fiscal da [parcela] de [total de parcelas], neste modelo:
 [cole o modelo de descritivo da Aura]
@@ -691,7 +691,7 @@ Tom cordial e direto. Não invente nada que não esteja no material: o que falta
 
 Material:
 [cole ou anexe aqui]`,
-campos:{"Quando usar":"a parte do job que mais toma tempo: centralizar tudo num e-mail.","Como checar":"Horário, endereço ou valor que não estão no material são invenção.","Vira skill":"\"Transforme isso na skill E-mail de finalização da Aura\"."}},
+campos:{"Quando usar":"a parte do job que mais toma tempo: centralizar tudo num e-mail.","Como checar":"Horário, endereço ou valor que não estão no material são invenção.","Vira skill":"é a skill 9 desta página."}},
 {id:"P2",titulo:"Status da pós pro cliente",frente:"Pós e entrega",extra:["Gestão"],
 prompt:`Com as informações abaixo sobre a pós-produção do job [nome do job], escreva um status curto pra cliente: o que já foi entregue, o que está em tratamento, o que depende de aprovação dela e as próximas datas.
 Tom cordial e direto, pronto pra WhatsApp.
@@ -749,7 +749,49 @@ Regras:
 - Cada grupo recebe só o que é dele.
 - Tom com a cliente: [como a Aura fala com cliente]. Tom com a equipe: [como a Aura fala com a equipe].
 - Uma mensagem por grupo, pronta pra colar no WhatsApp.
-- No fim, diga o que ninguém confirmou ainda.`}
+- No fim, diga o que ninguém confirmou ainda.`},
+{nome:"Briefing da Aura",quando:"o job chegou por áudio, WhatsApp ou reunião e precisa virar briefing.",
+texto:`Nome: Briefing da Aura
+Quando usar: sempre que eu mandar áudio transcrito, conversa ou anotação de um job novo e pedir briefing.
+Formato: tópicos curtos, 1 página, nesta ordem: objetivo, entregas, número de looks, diárias, locais, prazos, orçamento disponível, referências e o que ficou em aberto. [Ou cole o modelo de briefing da Aura.]
+Regras:
+- Só o que está no material. O que faltar: [A CONFIRMAR].
+- Antes de montar, faça as perguntas que faltam.
+- No fim, liste as perguntas pra mandar pra cliente num WhatsApp só.`},
+{nome:"Pedido de orçamento da Aura",quando:"pedido de orçamento ou cotação pra fornecedor.",
+texto:`Nome: Pedido de orçamento da Aura
+Quando usar: sempre que eu pedir pra cotar locação, equipe, transporte, equipamento ou catering.
+Regras:
+- Um e-mail por fornecedor, só com as datas e o que vale pra ele.
+- Todo e-mail pede: valor unitário, o que está incluso, condição de pagamento e validade.
+- Assinatura: [nome e contato da Aura].
+- No fim, uma tabela de controle: fornecedor, o que pedimos, data de envio e prazo pra resposta.`},
+{nome:"Orçamento a partir dos e-mails",quando:"chegaram as respostas dos fornecedores e é hora de passar pra planilha.",
+texto:`Nome: Orçamento a partir dos e-mails
+Quando usar: sempre que eu mandar e-mails ou propostas de fornecedor pra virar orçamento.
+Formato: tabela pronta pra colar na planilha da Aura, com as colunas [cole as colunas da planilha de orçamento].
+Regras:
+- Valores exatamente como estão no e-mail. Mostre a conta de cada total.
+- Separe o que não está incluso no preço.
+- Liste o que precisa de resposta nossa, com prazo.
+- O que faltar: [A CONFIRMAR].`},
+{nome:"Cadastro de cliente pelo cartão CNPJ",quando:"cliente novo ou primeira nota de um cliente.",
+texto:`Nome: Cadastro de cliente pelo cartão CNPJ
+Quando usar: sempre que eu mandar cartão CNPJ ou pedir cadastro de cliente.
+Campos: razão social, nome fantasia, CNPJ, endereço, CEP, e-mail do financeiro e inscrição municipal. [Ou os campos do cadastro da Aura.]
+Regras:
+- Copie os dados letra por letra, sem corrigir nada.
+- O que não estiver no cartão: [A CONFIRMAR].
+- No fim, diga o que falta pra emitir a primeira nota.`},
+{nome:"E-mail de finalização da Aura",quando:"fechamento do job com a cliente.",
+texto:`Nome: E-mail de finalização da Aura
+Quando usar: sempre que eu pedir e-mail de finalização ou fechamento de um job.
+Conteúdo: datas, locais, mudanças, prazos de aprovação e entrega, pagamento e escopo.
+Tom: [como a Aura fala com cliente]. Cordial e direto.
+Regras:
+- Só o que está no material (WhatsApp, reunião, ligação). O que faltar: [A CONFIRMAR].
+- No fim, liste o que está pendente de confirmação.
+- Assinatura: [nome e contato da Aura].`}
 ];
 const ORDEM=['Quando usar','Como checar','Dica','Vira skill','Vira tarefa agendada'];
 let q='',tema='Todas';
