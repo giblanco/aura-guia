@@ -483,7 +483,7 @@ Visual: preto e off-white, tipografia de revista de moda, elegante e simples.
 
 Briefing:
 [anexe o PDF do e-mail]`,
-g:[`Investimento como R$ X.`,`Datas: "meados de janeiro" e "fim de janeiro". Se apareceu dia exato, o Claude inventou.`,`Quantidade de fotos extras pro e-commerce: [A CONFIRMAR].`,`As 40 fotos tratadas e os 6 looks iguais ao briefing.`]},
+g:[`Investimento como R$ X.`,`Datas: "meados de janeiro" e "fim de janeiro". Se apareceu dia exato, o Claude inventou.`,`Quantidade de fotos extras pro e-commerce: [A CONFIRMAR].`,`As 40 fotos tratadas e os 6 looks iguais ao briefing.`,`Prazo de aprovação interna de uma semana considerado no cronograma.`]},
 {n:2,t:"O orçamento da Lia",d:"A V3 da planilha de orçamento vai pra cliente amanhã. Antes, alguém precisa conferir as contas.",
 f:["materiais/orcamento-maison-alba-v3.xlsx","Baixar a planilha de orçamento (XLSX)"],
 p:`Crie um app que confere a planilha de orçamento anexa, linha a linha.
@@ -516,7 +516,7 @@ Jobs da semana:
 [anexe a planilha]`,
 g:[`Resumo: 3 jobs em pré-produção, 1 em diária, 2 em pós-produção e 2 no financeiro.`,`Filtrando pela Lia, aparecem 2 jobs: Maison Alba e Ateliê Bordô Gris.`,`Este painel é pra ver como funciona: a lista vem de uma planilha parada. À tarde, dá pra fazer o de verdade com as coisas de vocês.`]}
 ];
-function appCard(x){return `<details class="pc" id="app-${x.n}"><summary><span class="id">${x.n}</span><span class="t">${esc(x.t)}</span><span class="f">app</span></summary><div class="body"><div class="campo">${esc(x.d)}</div><h3 style="margin-top:18px">Prompt</h3><pre class="prompt">${esc(x.p)}</pre><div class="btnrow"><button class="pri" data-ap="${x.n}">Copiar prompt</button><a class="btn" target="_blank" rel="noopener" href="https://claude.ai/new">Abrir o Claude ↗</a><a class="btn" href="${x.f[0]}" download>${esc(x.f[1])} ↓</a></div><details class="faq" style="margin-top:12px"><summary>Pra conferir</summary><ul style="margin:8px 0 0 18px">${x.g.map(y=>'<li>'+esc(y)+'</li>').join('')}</ul></details></div></details>`}
+function appCard(x){return `<details class="pc" id="app-${x.n}"><summary><span class="id">${x.n}</span><span class="t">${esc(x.t)}</span></summary><div class="body"><div class="campo">${esc(x.d)}</div><h3 style="margin-top:18px">Prompt</h3><pre class="prompt">${esc(x.p)}</pre><div class="btnrow"><button class="pri" data-ap="${x.n}">Copiar prompt</button><a class="btn" target="_blank" rel="noopener" href="https://claude.ai/new">Abrir o Claude ↗</a><a class="btn" href="${x.f[0]}" download>${esc(x.f[1])} ↓</a></div><details class="faq" style="margin-top:12px"><summary>Pra conferir</summary><ul style="margin:8px 0 0 18px">${x.g.map(y=>'<li>'+esc(y)+'</li>').join('')}</ul></details></div></details>`}
 
 const FRENTES=['Todas','Configurar','Briefing e proposta','Datas e set','Orçamento','Financeiro','Pós e entrega','Gestão'];
 const CARDS=[
